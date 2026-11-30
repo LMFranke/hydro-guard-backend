@@ -1,3 +1,10 @@
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: application/json,text/html,text/xml,text/plain,application/javascript,text/css
+
 spring:
   devtools:
     restart:
@@ -7,6 +14,10 @@ spring:
     url: ${DATABASE_URL}
     username: ${DATABASE_USER}
     password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      idle-timeout: 300000
 
   flyway:
     enabled: true
@@ -29,9 +40,3 @@ api:
     base-url: https://www.ana.gov.br/hidrowebservice/EstacoesTelemetricas
     identifier: ${ANA_IDENTIFIER}
     password: ${ANA_PASSWORD}
-
-  server:
-    compression:
-      enabled: true
-      min-response-size: 1024
-      mime-types: application/json,text/html,text/xml,text/plain,application/javascript,text/css
