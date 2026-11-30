@@ -57,7 +57,8 @@ class TelemetryAndResilienceTest {
                 anaClientService,
                 discoveryService,
                 cacheManager,
-                telemetryMapper
+                telemetryMapper,
+                resilienceManager
         );
     }
 
